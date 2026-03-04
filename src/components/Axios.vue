@@ -1,17 +1,20 @@
 <template>
     <div>
-        <h2 class="title">Axios组件</h2>
+        <h2 class="title">Axios组件并且解决跨域问题</h2>
 
         <button id="btn1" @click="sendAjax">发送请求</button>
-          <transition-group appear name="animate__animated animate__bounce" enter-active-class="animate__jello" leave-active-class="animate__backOutUp">
-            <ul class="todo-main" v-for="item in this.MyList" :key="item.id" :item="item">
-            <li>
-                <label>
-                    <span>{{item.questiondetail}}</span>
-                </label>
-            </li>
-            </ul>
-        </transition-group>
+            <transition appear name="animate__animated animate__bounce" enter-active-class="animate__jello" leave-active-class="animate__backOutUp">
+                <h1 v-show="this.isFirst">默认页</h1>
+            </transition>
+            <transition-group appear name="animate__animated animate__bounce" enter-active-class="animate__jello" leave-active-class="animate__backOutUp">
+                <ul class="todo-main" v-for="item in this.MyList" :key="item.id" :item="item">
+                <li>
+                    <label>
+                        <span>{{item.questiondetail}}</span>
+                    </label>
+                </li>
+                </ul>
+            </transition-group>
     </div>
 
 </template>
@@ -23,7 +26,10 @@ import 'animate.css';
 export default {
     data(){
         return {
-            MyList: []
+            MyList: [],
+            isFirst: true,
+            // isLoading: false,
+            // error: null
         }
     },
     methods: {
@@ -33,6 +39,7 @@ export default {
                     // console.log(response.data);
                     if(response.data.code === 1) {
                         this.MyList = response.data.data;
+                        this.isFirst = false;
                     }
                 })
                 .catch(error => {
