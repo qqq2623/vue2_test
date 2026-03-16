@@ -6,15 +6,17 @@
             <transition appear name="animate__animated animate__bounce" enter-active-class="animate__jello" leave-active-class="animate__backOutUp">
                 <h1 v-show="this.isFirst">默认页</h1>
             </transition>
-            <transition-group appear name="animate__animated animate__bounce" enter-active-class="animate__jello" leave-active-class="animate__backOutUp">
-                <ul class="todo-main" v-for="item in this.MyList" :key="item.id" :item="item">
-                <li>
-                    <label>
-                        <span>{{item.questiondetail}}</span>
-                    </label>
-                </li>
+           
+                <ul class="todo-main">
+                    <transition-group appear name="animate__animated animate__bounce" enter-active-class="animate__jello" leave-active-class="animate__backOutUp">
+                        <li v-for="item in this.MyList" :key="item.id" :item="item">
+                            <label>
+                                <span>{{item.questiondetail}}</span>
+                            </label>
+                        </li>
+                    </transition-group>
                 </ul>
-            </transition-group>
+
     </div>
 
 </template>
@@ -34,6 +36,17 @@ export default {
     },
     methods: {
         sendAjax: function() {
+            // Vue1.0 版本使用vue-resource插件发送ajax请求
+            // this.$http.get('http://localhost:8080/api/user/getQuestionList?type=2')
+            //     .then(response => {
+            //         if(response.data.code === 1) {
+            //             this.MyList = response.data.data;
+            //             this.isFirst = false;
+            //         }
+            //     })
+            //     .catch(error => {
+            //         console.error('Error fetching data:', error);
+            //     });
             axios.get('http://localhost:8080/api/user/getQuestionList?type=2')
                 .then(response => {
                     // console.log(response.data);
@@ -58,4 +71,44 @@ export default {
     border-radius: 2px;
     padding: 0px;
     }
+
+
+     li {
+    list-style: none;
+    height: 36px;
+    line-height: 36px;
+    padding: 0 5px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  li label {
+    float: left;
+    cursor: pointer;
+  }
+
+  li label li input {
+    vertical-align: middle;
+    margin-right: 6px;
+    position: relative;
+    top: -1px;
+  }
+
+  li button {
+    float: right;
+    display: none;
+    margin-top: 3px;
+  }
+
+  li:before {
+    content: initial;
+  }
+
+  li:last-child {
+    border-bottom: none;
+  }
+
+  li:hover button {
+    /* background-color: #ddd; */
+    display: block;
+  }
 </style>

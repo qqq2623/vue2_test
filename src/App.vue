@@ -14,9 +14,31 @@
       </div>
       <div>
         <!-- <Show></Show> -->
-         br>
+         <br>
         <Axios></Axios>
       </div>
+      <div class="container">
+        <Solt :data="Category1">
+              <ul class="list-bullet">
+                  <li v-for="item in Category1.data" :key="item">{{item}}</li>
+              </ul>
+        </Solt>
+        <Solt :data="Category2">
+              <ul class="list-bullet" slot="center">
+                  <li v-for="item in Category2.data" :key="item">{{item}}</li>
+              </ul>
+        </Solt>
+        <Solt :data="Category3">
+          <template  scope="{game}" slot="center">
+            <!-- {{game}} -->
+              <ul class="list-bullet">
+                  <li v-for="item in game" :key="item">{{item}}</li>
+              </ul>
+          </template>
+        </Solt>
+      </div> 
+      <br>
+      <Count></Count>     
     </div>
   </div>
 </template>
@@ -33,18 +55,27 @@ import Customize3 from './components/Customize3';
 
 import Axios from './components/Axios';
 
+import Solt from './components/Solt';
+import Count from './components/Count';
+
+
+
 
 export default {
   name: 'App',
   data() {
     return {
       todos : localStorage.getItem('todos') ? JSON.parse(localStorage.getItem('todos')) : [],
-      title: ''
+      title: '',
+
+      Category1:{ name: "游戏分类" ,data:['游戏1','游戏2','游戏3']},
+      Category2:{ name: "电影分类" ,data:['电影1','电影2','电影3']},
+      Category3:{ name: "音乐分类" ,data:['音乐1','音乐2','音乐3']},
     };
   },
   components: {
     Header,List,Footer,Customize,Customize2,Customize3
-    ,Axios
+    ,Axios,Solt,Count
   },
   methods: {
     deteleTodo(id) {
@@ -88,6 +119,8 @@ export default {
         this.$pubsub.subscribe('hello' , function(name , data){
           console.log("发布订阅模式" ,name , data);
         });
+
+        console.log("APP" , this);
     }
 }
 
@@ -154,5 +187,13 @@ body {
   padding: 10px;
   border: 1px solid #ddd;
   border-radius: 5px;
+}
+
+.container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1200px;
 }
 </style>

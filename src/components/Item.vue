@@ -1,5 +1,5 @@
 <template>
-  <!-- 一出场就有动画 -->
+  <!--  appear 一出场就有动画 -->
   <transition appear name="animate__animated animate__bounce" enter-active-class="animate__jello" leave-active-class="animate__backOutUp">
           <li>
             <label>
