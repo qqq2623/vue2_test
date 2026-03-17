@@ -39,6 +39,8 @@
       </div> 
       <br>
       <Count></Count>     
+      <hr>
+      <Person></Person>
     </div>
   </div>
 </template>
@@ -57,6 +59,7 @@ import Axios from './components/Axios';
 
 import Solt from './components/Solt';
 import Count from './components/Count';
+import Person from './components/Person'; 
 
 
 
@@ -75,7 +78,7 @@ export default {
   },
   components: {
     Header,List,Footer,Customize,Customize2,Customize3
-    ,Axios,Solt,Count
+    ,Axios,Solt,Count,Person
   },
   methods: {
     deteleTodo(id) {
