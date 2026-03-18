@@ -41,6 +41,22 @@
       <Count></Count>     
       <hr>
       <Person></Person>
+      <!-- 从现在开始是路由管理 -->
+
+      <div class="router-container" id="app">
+        <h1>Vue Router Demo</h1>
+        <div class="nav">
+          <router-link to="/axios" active-class="router-link-active">Axios</router-link>
+          <router-link to="/count" active-class="router-link-active">Count</router-link>
+          <router-link to="/person" active-class="router-link-active">Person</router-link>
+          <router-link to="/banner" active-class="router-link-active">Banner</router-link>
+        </div>
+        <div class="content">
+          <router-view></router-view>
+        </div>
+      </div>
+      <!-- 路由管理结束 -->
+
     </div>
   </div>
 </template>
@@ -199,4 +215,45 @@ body {
     justify-content: center;
     max-width: 1200px;
 }
+
+
+    /* 导航样式 */
+    .nav {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .nav a {
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+    .router-link-active {
+      background-color: #4285f4;
+      color: white;
+    }
+    .nav a.router-link-active:hover {
+      background-color: #3367d6;
+    }
+    .nav a:hover:not(.router-link-active) {
+      background-color: #e0e0e0;
+    }
+
+    /* 内容区域样式 */
+    .content {
+      padding: 20px;
+      background-color: white;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .router-container {
+      max-width: 800px;
+      margin: 0 auto;
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
 </style>
