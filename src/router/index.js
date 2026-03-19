@@ -14,31 +14,35 @@ Vue.use(VueRouter);
 const routes = [
     {
         path: '/axios',
-        // name: 'Solt',
+        name: 'solt',
         component: Axios,
         // props: true
     },
     {
         path: '/count',
-        // name: 'Count',
+        name: 'count',
         component: Count,
         // props: true
     },
     {
         path: '/person',
-        // name: 'Person',
+        name: 'person',
         component: Person,
         // props: true
     },
     {
         path: '/banner',
-        // name: 'Banner',
+        name: 'banner',
         component: Banner,
         // props: true
         children: [
             {   
-                path: 'banner2',
+                path: 'banner2/:id/:name',   
+                name: 'banner2',
                 component: Banner2,
+                props(route){
+                    return route.params;
+                },
             },
         ]
     }

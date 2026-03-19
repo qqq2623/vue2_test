@@ -1,17 +1,62 @@
 <template>
     <div class="router-container" id="app">
         <h1>Vue Router Demo2</h1>
+         <button @click="goBack">返回</button>
+         <button @click="goForward">前进</button>
+         <button @click="goHome">首页</button>
+         <!-- <button @click="goBanner2">Banner2</button> -->
+         <button @click="goBanner2">Banner2 with Params</button>
+         <br><br>
         <div class="nav">
-          <router-link to="/banner/banner2" active-class="router-link-active">Banner2</router-link>
+          <router-link v-for="item in list" :key="item.id" :to="{ name: 'banner2' , params: { id: item.id , name: item.name} }" active-class="router-link-active">{{ item.name }}</router-link>
         </div>
         <div class="content">
-          <router-view></router-view>
+          <keep-alive include="Banner2">
+            <router-view></router-view> 
+          </keep-alive>
         </div>
     </div>
 </template>
 
 <script>
+import List from '@/components/List.vue';
+
 export default {
+  name: 'Banner',
+  data() {
+    return {
+      title: 'Vue Router Demo2',
+      list:[
+        {
+          id: 1001,
+          name: '张三'
+        },
+        {
+          id: 1002,
+          name: '李四'
+        }
+      ]
+    };
+  },
+  methods: {
+    goBack() {
+      this.$router.go(-1);
+    },
+    goForward() {
+      this.$router.go(1);
+    },
+    goHome() {
+      this.$router.push('/');
+    },
+    goBanner2() {
+      this.$router.push({ name: 'banner2' , params: { id: 1003 , name: '王五' } }).catch(err => {
+        console.error('导航到Banner2 with Params重复点击:', err);
+      });
+    },
+    // goBanner2WithParams() {
+    //   this.$router.push({ name: 'banner2', params: { id: 1003, name: '王五' } });
+    // }
+  }
 
 }
 </script>

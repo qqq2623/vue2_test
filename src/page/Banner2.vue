@@ -4,16 +4,22 @@
         <li>123</li>
         <li>456</li>
       </ul>
+      <div>
+        <p>当前路由参数：{{ id }}</p>
+        <p>当前路由参数：{{ name }}</p>
+      </div>
     </div>
 </template>
 
 <script>
 export default {
 
+  props:['id','name'],
+
 }
 </script>
 
-
+<style scoped>
     /* 导航样式 */
     .nav {
       display: flex;
